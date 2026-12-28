@@ -10,6 +10,12 @@ import { createHash } from "node:crypto";
 
 export const DOCS_BASE = "https://developers.bukku.my";
 
+/**
+ * The docs home page. The site is a single-page app whose main bundle holds the changelog.
+ * Since 27 Dec 2026 Bukku answers 404 for deep links such as /changelog, so read and link the root.
+ */
+export const DOCS_HOME = `${DOCS_BASE}/`;
+
 export interface ChangelogEntry {
   /** Fingerprint of the entry's content: an edited entry counts as new. */
   id: string;

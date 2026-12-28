@@ -14,6 +14,7 @@
 
 import {
   DOCS_BASE,
+  DOCS_HOME,
   diffSnapshots,
   extractChangelogEntries,
   findBundleUrl,
@@ -45,10 +46,10 @@ async function fetchText(url: string): Promise<{ status: number; text: string }>
 }
 
 async function takeSnapshot(): Promise<{ snapshot: Snapshot; entries: ChangelogEntry[] }> {
-  const page = await fetchText(`${DOCS_BASE}/changelog`);
-  if (page.status !== 200) throw new Error(`Changelog page answered ${page.status}`);
+  const page = await fetchText(DOCS_HOME);
+  if (page.status !== 200) throw new Error(`Docs home page answered ${page.status}`);
   const bundleUrl = findBundleUrl(page.text);
-  if (!bundleUrl) throw new Error("No main JS bundle linked from the changelog page");
+  if (!bundleUrl) throw new Error("No main JS bundle linked from the docs home page");
   const bundle = await fetchText(bundleUrl);
   if (bundle.status !== 200) throw new Error(`${bundleUrl} answered ${bundle.status}`);
 
