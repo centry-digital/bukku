@@ -5,7 +5,7 @@
 
 import { gunzipSync, gzipSync } from "node:zlib";
 import type { ChangelogEntry, Snapshot, SnapshotDiff } from "./snapshot.js";
-import { DOCS_BASE } from "./snapshot.js";
+import { DOCS_BASE, DOCS_HOME } from "./snapshot.js";
 
 export const STATE_MARKER = "<!-- api-monitor:state -->";
 export const CHANGE_MARKER = "<!-- api-monitor:changes -->";
@@ -52,8 +52,8 @@ export function formatChangeIssue(
 ): { title: string; body: string } {
   const parts: string[] = [
     CHANGE_MARKER,
-    "The daily Bukku API monitor found changes on [developers.bukku.my](" +
-      `${DOCS_BASE}/changelog). Claude will check whether bukku needs an update and, if it does, ` +
+    `The daily Bukku API monitor found changes on [developers.bukku.my](${DOCS_HOME}). ` +
+      "Claude will check whether bukku needs an update and, if it does, " +
       "open a pull request that says `Fixes` this issue. Nothing reaches users until a person " +
       "merges that pull request and cuts a release.",
     "",

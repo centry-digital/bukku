@@ -166,6 +166,8 @@ describe("formatChangeIssue", () => {
       "Bukku API update: 1 changelog entry and API spec changes (2026-10-21: Quotes use term_items)",
     );
     assert.match(body, /### 2026-10-21: Quotes use term_items/);
+    assert.match(body, /\[developers\.bukku\.my\]\(https:\/\/developers\.bukku\.my\/\)/);
+    assert.doesNotMatch(body, /\/changelog\)/);
     assert.match(body, /\[sales\.yaml\]\(https:\/\/developers\.bukku\.my\/specs\/sales\.yaml\)/);
   });
 });
